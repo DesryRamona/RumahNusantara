@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rumah Nusantara · Ensiklopedia Rumah Adat Indonesia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Cinzel:wght@500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="nav">
+    <a href="#" class="brand">
+      <span class="brand-ikon">⌂</span>
+      <span>Rumah <em>Nusantara</em></span>
+    </a>
+    <nav id="menu">
+      <a href="#wilayah">Wilayah</a>
+      <a href="#koleksi">Koleksi</a>
+      <a href="#tahukah">Fakta</a>
+      <a href="#kuis">Kuis</a>
+      <a href="#glosarium">Glosarium</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-teks">
+        <span class="stiker">◆ Ensiklopedia Mini</span>
+        <h1>Setiap rumah<br>punya <em>cerita</em>.</h1>
+        <p class="lead">
+          Jelajahi rumah adat Indonesia dari Sabang sampai Merauke: bentuknya,
+          bahannya, suku pemiliknya, dan makna di baliknya.
+        </p>
+
+        <div class="cari">
+          <span>⌕</span>
+          <input id="inputCari" type="text" placeholder="Cari rumah adat, provinsi, atau suku…">
+          <a href="#koleksi" class="cari-btn">Jelajah</a>
+        </div>
+
+        <div class="statistik">
+          <div><b id="statRumah">0</b><span>rumah adat</span></div>
+          <div><b id="statProvinsi">0</b><span>provinsi</span></div>
+          <div><b id="statWilayah">0</b><span>wilayah</span></div>
+        </div>
+      </div>
+
+      <div class="hero-gambar">
+        <div class="polaroid besar">
+          <div class="washi"></div>
+          <div id="heroScene" class="scene"></div>
+          <p class="tulisan">dari Sabang sampai Merauke</p>
+        </div>
+        <span class="coretan c1">✦</span>
+        <span class="coretan c2">◆</span>
+        <span class="coretan c3">✧</span>
+      </div>
+    </section>
+
+    <!-- PITA BERJALAN -->
+    <div class="pita-jalan"><div class="pita-isi" id="pitaIsi"></div></div>
+
+    <!-- WILAYAH -->
+    <section id="wilayah" class="seksi">
+      <div class="kepala">
+        <span class="nomor">01</span>
+        <div>
+          <h2>Jelajah per <em>wilayah</em></h2>
+          <p class="sub">Pilih pulau untuk melihat rumah adat dari daerah tersebut.</p>
+        </div>
+      </div>
+      <div class="wilayah-grid" id="wilayahGrid"></div>
+    </section>
+
+    <!-- KOLEKSI -->
+    <section id="koleksi" class="seksi">
+      <div class="kepala">
+        <span class="nomor">02</span>
+        <div>
+          <h2>Koleksi <em>rumah adat</em></h2>
+          <p class="sub" id="infoHasil">Menampilkan semua rumah adat.</p>
+        </div>
+      </div>
+
+      <div class="kontrol">
+        <div class="filter" id="filter"></div>
+        <div class="kontrol-kanan">
+          <button class="chip" id="tombolFavorit">♡ Favorit <span id="jmlFavorit">0</span></button>
+          <select id="urut" aria-label="Urutkan">
+            <option value="wilayah">Urut: wilayah</option>
+            <option value="az">Urut: A–Z</option>
+            <option value="za">Urut: Z–A</option>
+          </select>
+          <button class="chip" id="acak">⚄ Acak</button>
+        </div>
+      </div>
+
+      <div class="grid" id="grid"></div>
+      <div class="kosong" id="kosong">
+        <p class="tulisan">yah, belum ketemu…</p>
+        <p>Coba kata kunci lain atau pilih wilayah "Semua".</p>
+      </div>
+    </section>
+
+    <!-- TAHUKAH KAMU -->
+    <section id="tahukah" class="seksi">
+      <div class="catatan">
+        <div class="washi miring"></div>
+        <span class="stiker kuning">◆ Tahukah Kamu?</span>
+        <p class="fakta-teks" id="faktaTeks">…</p>
+        <p class="fakta-sumber" id="faktaSumber"></p>
+        <div class="fakta-nav">
+          <button id="faktaPrev" aria-label="Sebelumnya">←</button>
+          <span id="faktaHitung">1 / 1</span>
+          <button id="faktaNext" aria-label="Berikutnya">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- KUIS -->
+    <section id="kuis" class="seksi">
+      <div class="kepala">
+        <span class="nomor">03</span>
+        <div>
+          <h2>Kuis <em>kecil</em></h2>
+          <p class="sub">10 soal acak. Seberapa kenal kamu dengan rumah adat Indonesia?</p>
+        </div>
+      </div>
+
+      <div class="kuis">
+        <div class="kuis-atas">
+          <span id="kuisNomor">Soal 1 / 10</span>
+          <span>Skor: <b id="kuisSkor">0</b></span>
+        </div>
+        <div class="progres"><div id="kuisProgres"></div></div>
+
+        <div class="kuis-main" id="kuisMain">
+          <div class="polaroid kecil">
+            <div class="washi"></div>
+            <div id="kuisGambar" class="kuis-gambar"></div>
+          </div>
+          <div class="kuis-tanya">
+            <p class="tanya" id="kuisTanya">…</p>
+            <div class="pilihan" id="pilihan"></div>
+            <p class="umpan" id="umpan"></p>
+            <button class="btn" id="lanjut">Lanjut →</button>
+          </div>
+        </div>
+
+        <div class="kuis-hasil" id="kuisHasil">
+          <p class="tulisan besar-tulisan" id="hasilJudul">Hebat!</p>
+          <p class="hasil-skor"><b id="hasilSkor">0</b> / 10</p>
+          <p id="hasilPesan"></p>
+          <button class="btn" id="ulang">Main lagi ↻</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GLOSARIUM -->
+    <section id="glosarium" class="seksi">
+      <div class="kepala">
+        <span class="nomor">04</span>
+        <div>
+          <h2>Glosarium <em>istilah</em></h2>
+          <p class="sub">Kata-kata yang sering muncul saat membahas rumah adat.</p>
+        </div>
+      </div>
+      <div class="glosarium" id="glosariumIsi"></div>
+    </section>
+
+    <!-- TENTANG -->
+    <section class="tentang">
+      <div class="washi"></div>
+      <h2>Tentang <em>website ini</em></h2>
+      
+      <p class="tulisan">— lestarikan budaya, kenali rumahnya —</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="tahun"></span> Desry · Rumah Nusantara</p>
+    
+  </footer>
+
+  <button class="ke-atas" id="keAtas" aria-label="Kembali ke atas">↑</button>
+
+  <!-- MODAL DETAIL -->
+  <div class="modal" id="modal">
+    <div class="modal-kotak">
+      <button class="tutup" id="tutup" aria-label="Tutup">✕</button>
+      <div class="modal-kiri" id="mKiri">
+        <div class="polaroid">
+          <div class="washi"></div>
+          <div id="mGambar" class="m-gambar"></div>
+          <p class="tulisan" id="mTulisan"></p>
+        </div>
+        <div class="modal-nav">
+          <button id="mPrev">← Sebelumnya</button>
+          <button id="mNext">Berikutnya →</button>
+        </div>
+      </div>
+      <div class="modal-isi">
+        <div class="modal-atas">
+          <span class="stiker" id="mWilayah"></span>
+          <button class="hati" id="mFavorit" aria-label="Tandai favorit">♡</button>
+        </div>
+        <h3 id="mNama"></h3>
+        <p class="m-alias" id="mAlias"></p>
+        <p class="m-desk" id="mDesk"></p>
+
+        <dl class="info">
+          <div><dt>Provinsi</dt><dd id="mProvinsi"></dd></div>
+          <div><dt>Suku</dt><dd id="mSuku"></dd></div>
+          <div><dt>Bahan</dt><dd id="mBahan"></dd></div>
+          <div><dt>Fungsi</dt><dd id="mFungsi"></dd></div>
+        </dl>
+
+        <h4>Ciri khas</h4>
+        <ul id="mCiri"></ul>
+
+        <div id="mBagianWrap">
+          <h4>Bagian-bagian rumah</h4>
+          <ol class="m-bagian" id="mBagian"></ol>
+        </div>
+
+        <h4>Makna &amp; filosofi</h4>
+        <p class="m-makna" id="mMakna"></p>
+
+        <div class="m-fakta"><span>💡</span><p id="mFakta"></p></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
